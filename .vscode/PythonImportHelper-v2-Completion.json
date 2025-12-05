@@ -1,0 +1,243 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "datetime",
+        "description": "datetime",
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "importlib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "importlib",
+        "description": "importlib",
+        "detail": "importlib",
+        "documentation": {}
+    },
+    {
+        "label": "argparse",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "argparse",
+        "description": "argparse",
+        "detail": "argparse",
+        "documentation": {}
+    },
+    {
+        "label": "MongoClient",
+        "importPath": "pymongo",
+        "description": "pymongo",
+        "isExtraImport": true,
+        "detail": "pymongo",
+        "documentation": {}
+    },
+    {
+        "label": "upgrade",
+        "kind": 2,
+        "importPath": "migrations.001_create_menus_collection",
+        "description": "migrations.001_create_menus_collection",
+        "peekOfCode": "def upgrade(db):\n    \"\"\"Tạo collection menus nếu chưa tồn tại\"\"\"\n    if \"menus\" not in db.list_collection_names():\n        db.create_collection(\"menus\")\n    print(\"Collection 'menus' created \")\ndef downgrade(db):\n    \"\"\"Xóa collection menus nếu muốn rollback\"\"\"\n    if \"menus\" in db.list_collection_names():\n        db.drop_collection(\"menus\")\n    print(\"Collection 'menus' dropped\")",
+        "detail": "migrations.001_create_menus_collection",
+        "documentation": {}
+    },
+    {
+        "label": "downgrade",
+        "kind": 2,
+        "importPath": "migrations.001_create_menus_collection",
+        "description": "migrations.001_create_menus_collection",
+        "peekOfCode": "def downgrade(db):\n    \"\"\"Xóa collection menus nếu muốn rollback\"\"\"\n    if \"menus\" in db.list_collection_names():\n        db.drop_collection(\"menus\")\n    print(\"Collection 'menus' dropped\")",
+        "detail": "migrations.001_create_menus_collection",
+        "documentation": {}
+    },
+    {
+        "label": "upgrade",
+        "kind": 2,
+        "importPath": "migrations.002_create_reviews_collection",
+        "description": "migrations.002_create_reviews_collection",
+        "peekOfCode": "def upgrade(db):\n    \"\"\"Tạo collection reivews nếu chưa tồn tại\"\"\"\n    if \"reviews\" not in db.list_collection_names():\n        db.create_collection(\"reviews\")\n    print(\"Collection 'reivews' created \")\ndef downgrade(db):\n    \"\"\"Xóa collection reviews nếu muốn rollback\"\"\"\n    if \"reviews\" in db.list_collection_names():\n        db.drop_collection(\"reviews\")\n    print(\"Collection 'reviews' dropped\")",
+        "detail": "migrations.002_create_reviews_collection",
+        "documentation": {}
+    },
+    {
+        "label": "downgrade",
+        "kind": 2,
+        "importPath": "migrations.002_create_reviews_collection",
+        "description": "migrations.002_create_reviews_collection",
+        "peekOfCode": "def downgrade(db):\n    \"\"\"Xóa collection reviews nếu muốn rollback\"\"\"\n    if \"reviews\" in db.list_collection_names():\n        db.drop_collection(\"reviews\")\n    print(\"Collection 'reviews' dropped\")",
+        "detail": "migrations.002_create_reviews_collection",
+        "documentation": {}
+    },
+    {
+        "label": "upgrade",
+        "kind": 2,
+        "importPath": "create_migration",
+        "description": "create_migration",
+        "peekOfCode": "def upgrade(db):\n    \\\"\\\"\\\"Write your upgrade logic here\\\"\\\"\\\"\n    pass\ndef downgrade(db):\n    \\\"\\\"\\\"Write your downgrade logic here\\\"\\\"\\\"\n    pass\n\"\"\"\ndef get_next_version():\n    \"\"\"Tìm file migration lớn nhất và +1\"\"\"\n    files = os.listdir(MIGRATIONS_DIR)",
+        "detail": "create_migration",
+        "documentation": {}
+    },
+    {
+        "label": "downgrade",
+        "kind": 2,
+        "importPath": "create_migration",
+        "description": "create_migration",
+        "peekOfCode": "def downgrade(db):\n    \\\"\\\"\\\"Write your downgrade logic here\\\"\\\"\\\"\n    pass\n\"\"\"\ndef get_next_version():\n    \"\"\"Tìm file migration lớn nhất và +1\"\"\"\n    files = os.listdir(MIGRATIONS_DIR)\n    versions = []\n    for f in files:\n        if f.endswith(\".py\") and f[0:3].isdigit():",
+        "detail": "create_migration",
+        "documentation": {}
+    },
+    {
+        "label": "get_next_version",
+        "kind": 2,
+        "importPath": "create_migration",
+        "description": "create_migration",
+        "peekOfCode": "def get_next_version():\n    \"\"\"Tìm file migration lớn nhất và +1\"\"\"\n    files = os.listdir(MIGRATIONS_DIR)\n    versions = []\n    for f in files:\n        if f.endswith(\".py\") and f[0:3].isdigit():\n            versions.append(int(f[0:3]))\n    return max(versions, default=0) + 1\ndef create_migration_file(name):\n    if not os.path.exists(MIGRATIONS_DIR):",
+        "detail": "create_migration",
+        "documentation": {}
+    },
+    {
+        "label": "create_migration_file",
+        "kind": 2,
+        "importPath": "create_migration",
+        "description": "create_migration",
+        "peekOfCode": "def create_migration_file(name):\n    if not os.path.exists(MIGRATIONS_DIR):\n        os.makedirs(MIGRATIONS_DIR)\n    version = get_next_version()\n    filename = f\"{version:03d}_{name}.py\"\n    filepath = os.path.join(MIGRATIONS_DIR, filename)\n    with open(filepath, \"w\") as f:\n        f.write(TEMPLATE.format(name=name))\n    print(f\"Migration file created: {filepath}\")\nif __name__ == \"__main__\":",
+        "detail": "create_migration",
+        "documentation": {}
+    },
+    {
+        "label": "MIGRATIONS_DIR",
+        "kind": 5,
+        "importPath": "create_migration",
+        "description": "create_migration",
+        "peekOfCode": "MIGRATIONS_DIR = \"migrations\"\nTEMPLATE = \"\"\"\\\"\\\"\\\"Migration: {name}\\\"\\\"\\\"\ndef upgrade(db):\n    \\\"\\\"\\\"Write your upgrade logic here\\\"\\\"\\\"\n    pass\ndef downgrade(db):\n    \\\"\\\"\\\"Write your downgrade logic here\\\"\\\"\\\"\n    pass\n\"\"\"\ndef get_next_version():",
+        "detail": "create_migration",
+        "documentation": {}
+    },
+    {
+        "label": "TEMPLATE",
+        "kind": 5,
+        "importPath": "create_migration",
+        "description": "create_migration",
+        "peekOfCode": "TEMPLATE = \"\"\"\\\"\\\"\\\"Migration: {name}\\\"\\\"\\\"\ndef upgrade(db):\n    \\\"\\\"\\\"Write your upgrade logic here\\\"\\\"\\\"\n    pass\ndef downgrade(db):\n    \\\"\\\"\\\"Write your downgrade logic here\\\"\\\"\\\"\n    pass\n\"\"\"\ndef get_next_version():\n    \"\"\"Tìm file migration lớn nhất và +1\"\"\"",
+        "detail": "create_migration",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "kind": 2,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "def get_db():\n    client = MongoClient(MONGO_URI)\n    return client.get_default_database()\ndef get_migration_files():\n    \"\"\"Lấy danh sách file migration và sắp xếp theo version.\"\"\"\n    if not os.path.exists(MIGRATION_DIR):\n        return []\n    files = [f for f in os.listdir(MIGRATION_DIR) if f.endswith(\n        \".py\") and f[0:3].isdigit()]\n    # Sắp xếp theo số thứ tự đầu file (001, 002...)",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "get_migration_files",
+        "kind": 2,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "def get_migration_files():\n    \"\"\"Lấy danh sách file migration và sắp xếp theo version.\"\"\"\n    if not os.path.exists(MIGRATION_DIR):\n        return []\n    files = [f for f in os.listdir(MIGRATION_DIR) if f.endswith(\n        \".py\") and f[0:3].isdigit()]\n    # Sắp xếp theo số thứ tự đầu file (001, 002...)\n    files.sort(key=lambda x: int(x.split(\"_\")[0]))\n    return files\ndef get_applied_versions(db):",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "get_applied_versions",
+        "kind": 2,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "def get_applied_versions(db):\n    \"\"\"Lấy danh sách các version đã được apply vào DB.\"\"\"\n    return {m[\"version\"] for m in db.migrations.find()}\ndef cmd_version(db):\n    \"\"\"Hiển thị version hiện tại (lớn nhất).\"\"\"\n    applied = get_applied_versions(db)\n    current = max([int(v) for v in applied], default=0)\n    print(f\"Current version: {current}\")\ndef cmd_up(db, steps=None):\n    \"\"\"Chạy migration UP.\"\"\"",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_version",
+        "kind": 2,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "def cmd_version(db):\n    \"\"\"Hiển thị version hiện tại (lớn nhất).\"\"\"\n    applied = get_applied_versions(db)\n    current = max([int(v) for v in applied], default=0)\n    print(f\"Current version: {current}\")\ndef cmd_up(db, steps=None):\n    \"\"\"Chạy migration UP.\"\"\"\n    files = get_migration_files()\n    applied = get_applied_versions(db)\n    count = 0",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_up",
+        "kind": 2,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "def cmd_up(db, steps=None):\n    \"\"\"Chạy migration UP.\"\"\"\n    files = get_migration_files()\n    applied = get_applied_versions(db)\n    count = 0\n    for file in files:\n        version_str = file.split(\"_\")[0]\n        if version_str in applied:\n            continue  # Đã chạy rồi thì bỏ qua\n        # Nếu có giới hạn steps và đã chạy đủ",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_down",
+        "kind": 2,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "def cmd_down(db, steps=1):\n    \"\"\"Chạy migration DOWN (Mặc định lùi 1 bước).\"\"\"\n    # Lấy file và đảo ngược danh sách để đi từ mới nhất về cũ nhất\n    files = get_migration_files()\n    files.reverse()\n    applied = get_applied_versions(db)\n    count = 0\n    for file in files:\n        version_str = file.split(\"_\")[0]\n        # Chỉ down những cái ĐÃ apply",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_force",
+        "kind": 2,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "def cmd_force(db, version):\n    \"\"\"\n    Ép trạng thái DB về version chỉ định mà KHÔNG chạy code upgrade/downgrade.\n    Dùng để sửa lỗi khi DB record bị lệch với code thực tế.\n    \"\"\"\n    target_v = int(version)\n    print(f\"Forcing version to {target_v}...\")\n    files = get_migration_files()\n    # Xóa sạch các record > version mục tiêu\n    # (Giả sử ta đang rollback bằng tay nhưng quên xóa record)",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "def main():\n    parser = argparse.ArgumentParser(description=\"MongoDB Migration Tool\")\n    subparsers = parser.add_subparsers(\n        dest=\"command\", help=\"Available commands\")\n    # Command: up\n    parser_up = subparsers.add_parser(\"up\", help=\"Apply pending migrations\")\n    parser_up.add_argument(\"steps\", nargs=\"?\", type=int, default=None,\n                           help=\"Number of migrations to apply (default: all)\")\n    # Command: down\n    parser_down = subparsers.add_parser(\"down\", help=\"Rollback migrations\")",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "MONGO_URI",
+        "kind": 5,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "MONGO_URI = \"mongodb://mongo:27017/tripc_db\"\nMIGRATION_DIR = \"migrations\"\n# Đảm bảo python có thể import từ folder hiện tại\nsys.path.append(os.getcwd())\ndef get_db():\n    client = MongoClient(MONGO_URI)\n    return client.get_default_database()\ndef get_migration_files():\n    \"\"\"Lấy danh sách file migration và sắp xếp theo version.\"\"\"\n    if not os.path.exists(MIGRATION_DIR):",
+        "detail": "migration",
+        "documentation": {}
+    },
+    {
+        "label": "MIGRATION_DIR",
+        "kind": 5,
+        "importPath": "migration",
+        "description": "migration",
+        "peekOfCode": "MIGRATION_DIR = \"migrations\"\n# Đảm bảo python có thể import từ folder hiện tại\nsys.path.append(os.getcwd())\ndef get_db():\n    client = MongoClient(MONGO_URI)\n    return client.get_default_database()\ndef get_migration_files():\n    \"\"\"Lấy danh sách file migration và sắp xếp theo version.\"\"\"\n    if not os.path.exists(MIGRATION_DIR):\n        return []",
+        "detail": "migration",
+        "documentation": {}
+    }
+]
